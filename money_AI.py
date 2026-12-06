@@ -12,23 +12,18 @@ st.set_page_config(page_title="大学生AI财务管家", page_icon="💰", layou
 
 st.markdown("""
 <style>
-    /* 全局背景色改成高级的淡灰蓝色 */
     .stApp { background-color: #f4f7f6; }
-    /* 顶部标题栏美化 */
     h1 { color: #1E3A8A; font-family: 'Helvetica Neue', sans-serif; font-weight: 700; padding-bottom: 20px; }
-    /* 指标卡（Metric）的美化：加白底、圆角、阴影、左侧装饰线 */
     [data-testid="stMetric"] {
         background-color: white; padding: 15px; border-radius: 15px;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); border-left: 5px solid #3B82F6;
     }
-    /* 按钮美化：圆角、渐变色、悬停动画 */
     .stButton>button {
         background-image: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
         color: white; border-radius: 20px; border: none; padding: 10px 24px;
         font-weight: bold; transition: all 0.3s ease;
     }
     .stButton>button:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4); }
-    /* 聊天框美化 */
     [data-testid="stChatMessage"] { background-color: white; border-radius: 15px; padding: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
 </style>
 """, unsafe_allow_html=True)
@@ -39,16 +34,14 @@ st.write("结合大模型、SQLite数据库与多维数据分析，专为大学�
 # ==================== 2. 数据库初始化 ====================
 conn = sqlite3.connect('money_ai.db', check_same_thread=False)
 c = conn.cursor()
-# 账单表
 c.execute('''CREATE TABLE IF NOT EXISTS records
              (id INTEGER PRIMARY KEY AUTOINCREMENT, item TEXT, amount REAL, category TEXT, date TEXT)''')
-# 攒钱计划表
 c.execute('''CREATE TABLE IF NOT EXISTS goals
              (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, target REAL, saved REAL, deadline TEXT)''')
 conn.commit()
 
 # ==================== 3. AI 大脑与执行函数 ====================
-api_key = "你的智谱API_KEY" # ⚠️⚠️⚠️ 务必替换成你自己的Key！
+api_key = "你的智谱API_KEY"  # ⚠️ 务必替换！
 
 def call_llm(prompt):
     url = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
@@ -114,6 +107,9 @@ with tab_chat:
     if "messages" not in st.session_state:
         st.session_state.messages = [{"role": "assistant", "content": "你好！我是你的财务管家。你可以对我说：‘今天中午吃面20，另外网易云音乐自动续费了15元’。"}]
     for msg in st.session_state.messages:
-        with st.chat_message(msg["role"]): st.write(msg["content"])
+        with st.chat_message(msg["role"]): 
+            st.write(msg["content"])
     
     if user_input := st.chat_input("输入你的开销或问题..."):
+        st.session_state.messages.append({"role": "user", "content": user_input})
+        with st.c
