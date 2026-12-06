@@ -116,4 +116,4 @@ with tab_chat:
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]): st.write(msg["content"])
     
-    if user_
+    if user_input := st.chat_input("输入你的开销或问题..."):
